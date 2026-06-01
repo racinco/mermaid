@@ -1,0 +1,12 @@
+{
+  "name": "@mermaid-js/mermaid-market-research",
+  "version": "0.1.0",
+  "description": "Research diagram editor and generator built on Mermaid.js",
+  "main": "src/editor.js",
+  "files": ["src", "example"],
+  "keywords": ["mermaid", "diagram", "editor", "research"],
+  "license": "MIT",
+  "peerDependencies": {
+    "mermaid": ">=10.0.0"
+  }
+}

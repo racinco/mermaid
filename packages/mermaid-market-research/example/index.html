@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mermaid Research Editor — Example</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="../src/editor.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body   { background: #020617; color: #f1f5f9; font-family: system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 14px 24px; border-bottom: 1px solid #1e293b; flex-shrink: 0; }
+    h1     { font-size: 16px; font-weight: 600; }
+    p      { font-size: 12px; color: #64748b; margin-top: 3px; }
+    main   { flex: 1; padding: 20px; overflow: hidden; }
+    #editor { height: 100%; border-radius: 12px; overflow: hidden; border: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mermaid Research Editor</h1>
+    <p>Edit Mermaid code on the left · live preview on the right · Ctrl+Enter to apply immediately</p>
+  </header>
+  <main>
+    <div id="editor"></div>
+  </main>
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+
+    const DEMO = `graph TD
+  T(["AI infrastructure is reshaping capital allocation"])
+
+  T --> D1["Compute Demand<br/>Data-center capex +40% YoY"]
+  T --> D2["Energy Constraints<br/>Power becoming the bottleneck"]
+  T --> D3["Sovereign AI<br/>Nation-state buildout accelerating"]
+
+  D1 --> S1["Hyperscalers<br/>AWS · Azure · GCP"]
+  D2 --> S2["Grid Modernization<br/>Utilities + storage"]
+  D3 --> S3["Regional Clouds<br/>EU, APAC, MENA"]
+
+  S1 --> N1["$500B+ capex<br/>forecast 2026"]
+  S2 --> N2["Grid investment<br/>doubling through 2030"]
+  S3 --> N3["$80B sovereign AI<br/>spend by 2027"]
+
+  D1 -->|"drives power demand"| D2
+  D2 -->|"boosts local build"| D3`;
+
+    const editor = new MermaidResearchEditor(
+      document.getElementById('editor'),
+      mermaid,
+      DEMO
+    );
+
+    editor.on('change', code => {
+      console.log('[editor] rendered ' + code.split('\n').length + ' lines');
+    });
+  </script>
+</body>
+</html>
